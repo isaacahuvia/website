@@ -13,6 +13,7 @@ from the `master` branch exactly as it is; nothing is built on Netlify.
 | `src/pages/` | The content of each page (home, research, press, teaching, photography, contact, the "message sent" page and the "not found" page). |
 | `scripts/build_site.py` | Puts each page into the layout and writes the HTML into `site/`. |
 | `scripts/cv_to_pdf.py` | Converts the CV from Word to PDF with LibreOffice. |
+| `scripts/cv_pages.py` | Rebuilds the Research and Press pages and the Teaching tables from the CV. |
 | `scripts/cv_source.json` | Which version of the CV on Google Drive the published PDF was made from. |
 | `netlify.toml` | Tells Netlify to publish `site/` without a build. |
 
@@ -42,6 +43,16 @@ The CV is written in Word and kept on Google Drive. A weekly scheduled task
 finds the newest version, converts it with `scripts/cv_to_pdf.py`, checks the
 result and commits it to `site/media/Isaac Ahuvia CV.pdf`. The file name never
 changes, so links to the CV keep working.
+
+The Research and Press pages and the two tables on the Teaching page follow the
+CV, and the same weekly task rebuilds them whenever the CV changes:
+
+    python3 scripts/cv_pages.py cv.docx
+    python3 scripts/build_site.py
+
+`scripts/cv_pages.py` keeps the site's own wording of titles already on the
+site (the site uses sentence case) and lists new titles so their capitals can
+be checked; it describes the rest. The home page is edited by hand.
 
 ## Reading lists
 
