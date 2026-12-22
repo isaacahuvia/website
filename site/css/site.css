@@ -384,3 +384,7 @@ button.button { height: 44px; margin: 0; padding: 0 16px; cursor: pointer; }
 }
 .input--area { display: block; height: auto; padding: 10px 12px; resize: vertical; }
 .input:focus-visible { outline-offset: 0; }
+
+/* In a row that wraps on narrow screens, move this photo after the others
+   so the upright photos stay side by side. */
+@media (max-width: 540px) { .photo--last-narrow { order: 1; } }
