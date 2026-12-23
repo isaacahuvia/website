@@ -31,9 +31,9 @@ MENU = [
     ("press", "Press", "/press/"),
     ("teaching", "Teaching", "/teaching/"),
     ("photography", "Photography", "/photography/"),
-    ("blog", "Blog", "https://blog.isaacahuvia.com/"),
     ("contact", "Contact", "/contact/"),
     ("cv", "CV", CV),
+    ("blog", "Blog", "https://blog.isaacahuvia.com/"),
 ]
 
 HOME_DESCRIPTION = (
@@ -88,11 +88,18 @@ PERSON = {
 }
 
 
+ARROW_OUT = ('<svg class="nav-arrow" aria-hidden="true" width="9" height="9" viewBox="0 0 9 9">'
+             '<path d="M2 7 7 2M3 2h4v4" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>')
+
+
 def menu(current):
     lines = []
     for key, label, href in MENU:
         if key == current:
             lines.append(f'<a href="{href}" aria-current="page"><span>{label}</span></a>')
+        elif href.startswith("http"):
+            # a link that leaves the site gets a small up-right arrow
+            lines.append(f'<a class="nav-out" href="{href}">{label}{ARROW_OUT}</a>')
         else:
             lines.append(f'<a href="{href}">{label}</a>')
     return "\n".join(lines)
