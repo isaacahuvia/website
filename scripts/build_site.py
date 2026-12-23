@@ -98,8 +98,10 @@ def menu(current):
         if key == current:
             lines.append(f'<a href="{href}" aria-current="page"><span>{label}</span></a>')
         elif href.startswith("http"):
-            # a link that leaves the site gets a small up-right arrow
-            lines.append(f'<a class="nav-out" href="{href}">{label}{ARROW_OUT}</a>')
+            # a link that leaves the site opens in a new tab and gets a small up-right arrow
+            lines.append(f'<a class="nav-out" href="{href}" target="_blank" rel="noopener">{label}{ARROW_OUT}</a>')
+        elif key == "cv":
+            lines.append(f'<a href="{href}" target="_blank" rel="noopener">{label}</a>')
         else:
             lines.append(f'<a href="{href}">{label}</a>')
     return "\n".join(lines)
