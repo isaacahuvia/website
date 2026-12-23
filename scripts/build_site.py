@@ -31,6 +31,7 @@ MENU = [
     ("press", "Press", "/press/"),
     ("teaching", "Teaching", "/teaching/"),
     ("photography", "Photography", "/photography/"),
+    ("blog", "Blog", "https://blog.isaacahuvia.com/"),
     ("contact", "Contact", "/contact/"),
     ("cv", "CV", CV),
 ]
